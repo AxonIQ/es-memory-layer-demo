@@ -1,0 +1,10 @@
+target/
+.venv/
+__pycache__/
+*.py[oc]
+.DS_Store
+.idea/
+.vscode/
+*.iml
+.claude/
+.adk/session.db

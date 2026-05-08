@@ -1,0 +1,10 @@
+[project]
+name = "adk-agent-v2"
+version = "0.1.0"
+description = "Policy-based query routing (freshness + cost)"
+requires-python = ">=3.13"
+dependencies = [
+    "anthropic>=0.100.0",
+    "google-adk[extensions]>=1.32.0",
+    "litellm>=1.83.14",
+]

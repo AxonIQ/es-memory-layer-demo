@@ -1,0 +1,72 @@
+services:
+
+  axonserver-1:
+    image: docker.axoniq.io/axoniq/axonserver:2026.0.0
+    hostname: axonserver-1
+    environment:
+      AXONIQ_AXONSERVER_NAME: axonserver-1
+      AXONIQ_AXONSERVER_INTERNAL_HOSTNAME: axonserver-1
+      AXONIQ_AXONSERVER_HOSTNAME: axonserver-1
+      AXONIQ_PLATFORM_AUTHENTICATION: ${AXONIQ_PLATFORM_AUTHENTICATION}
+    ports:
+      - "18024:8024"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8024/actuator/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 15
+      start_period: 30s
+    networks:
+      - bikeapp-net
+
+  insights:
+    image: docker.axoniq.io/axoniq/axoniq-insights:1.0.0
+    hostname: insights
+    environment:
+      INSIGHTS_PLATFORM_AUTHENTICATION: ${INSIGHTS_PLATFORM_AUTHENTICATION}
+      INSIGHTS_PLATFORM_USE_PROXY: "false"
+      INSIGHTS_AXONSERVER_ROUTING_SERVERS: axonserver-1:8124
+      INSIGHTS_AUTHORIZATION_ENABLED: "false"
+      INSIGHTS_AXONSERVER_AUTO_SUBSCRIBE: "true"
+      # Spring AI config below is an example using Anthropic; change for another LLM provider
+      SPRING_AI_ANTHROPIC_API_KEY: ${SPRING_AI_ANTHROPIC_API_KEY}
+      SPRING_AI_ANTHROPIC_CHAT_OPTIONS_MODEL: ${SPRING_AI_ANTHROPIC_CHAT_OPTIONS_MODEL}
+    ports:
+      - "18080:8080"
+    depends_on:
+      axonserver-1:
+        condition: service_healthy
+    networks:
+      - bikeapp-net
+
+  generator:
+    image: axoniq/event-generator:1.0.0
+    hostname: eventgenerator
+    environment:
+      AXON_AXONSERVER_SERVERS: axonserver-1:8124
+    ports:
+      - "18888:8080"
+    depends_on:
+      axonserver-1:
+        condition: service_healthy
+    networks:
+      - bikeapp-net
+
+  bikeapp:
+    build:
+      context: ../bike-app
+      dockerfile: Dockerfile
+    hostname: bikeapp
+    environment:
+      AXON_AXONSERVER_SERVERS: axonserver-1:8124
+    ports:
+      - "18081:8081"
+    depends_on:
+      axonserver-1:
+        condition: service_healthy
+    networks:
+      - bikeapp-net
+
+networks:
+  bikeapp-net:
+    driver: bridge
