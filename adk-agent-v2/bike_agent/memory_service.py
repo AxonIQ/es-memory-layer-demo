@@ -130,16 +130,14 @@ class AxoniqMemoryClient:
 
         self._insights_tools = McpToolset(
             connection_params=StreamableHTTPConnectionParams(
-                url=insights_url
-                or os.getenv("INSIGHTS_MCP_URL", "http://localhost:8080/mcp"),
+                url=insights_url or os.environ["INSIGHTS_MCP_URL"],
             ),
             tool_name_prefix="insights",
         )
 
         self._bikeapp_tools = McpToolset(
             connection_params=StreamableHTTPConnectionParams(
-                url=bikeapp_url
-                or os.getenv("BIKEAPP_MCP_URL", "http://localhost:8081/mcp"),
+                url=bikeapp_url or os.environ["BIKEAPP_MCP_URL"],
             ),
             tool_name_prefix="bikeapp",
         )

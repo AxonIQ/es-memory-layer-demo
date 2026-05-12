@@ -1,0 +1,8 @@
+[project]
+name = "insights-memory"
+version = "0.1.0"
+description = "InsightsMemoryService - ADK memory service backed by Axoniq Insights MCP"
+requires-python = ">=3.13"
+dependencies = [
+    "google-adk[extensions]>=1.32.0",
+]

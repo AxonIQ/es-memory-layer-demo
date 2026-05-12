@@ -8,3 +8,9 @@ dependencies = [
     "google-adk[extensions]>=1.32.0",
     "litellm>=1.83.14",
 ]
+
+[project.optional-dependencies]
+insights = ["insights-memory"]
+
+[tool.uv.sources]
+insights-memory = { path = "../insights-memory" }

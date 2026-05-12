@@ -63,3 +63,15 @@ uv run adk web
 ```
 
 The ADK agent dashboard is available at http://localhost:8000.
+
+### Enabling Insights Memory
+
+The Insights memory service lives in the `insights-memory/` package and is disabled by default. To enable it:
+
+1. Install with the insights extra:
+   ```bash
+   cd adk-agent
+   uv sync --extra insights
+   ```
+2. Uncomment the marked lines in `adk-agent/bike_agent/agent.py` and `adk-agent/bike_agent/__init__.py`
+3. Ensure `INSIGHTS_MCP_URL` is set in `adk-agent/.env`

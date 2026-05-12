@@ -9,6 +9,9 @@ from google.genai import types
 
 from bike_agent.agent import root_agent
 
+# -- Uncomment if InsightsMemoryService is enabled in agent.py --
+# from bike_agent.agent import insights_memory
+
 APP_NAME = "bike_rental_test"
 USER_ID = "test_user"
 
@@ -24,6 +27,8 @@ async def main():
         app_name=APP_NAME,
         agent=root_agent,
         session_service=session_service,
+        # -- Uncomment if InsightsMemoryService is enabled --
+        # memory_service=insights_memory,
     )
 
     for expected_source, question in QUESTIONS:
